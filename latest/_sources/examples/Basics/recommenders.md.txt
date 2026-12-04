@@ -248,15 +248,15 @@ print(recommendation)
     
     
     Recommended experiments: 
-             Solvent                Base                        Ligand  \
-    220         DMAc      Cesium acetate                 (t-Bu)PhCPhos   
-    430     p-Xylene  Potassium pivalate  Di-tert-butylphenylphosphine   
-    59   Butyl Ester   Potassium acetate                 (t-Bu)PhCPhos   
+               Solvent                Base                        Ligand  \
+    361       p-Xylene     Cesium pivalate                     BrettPhos   
+    215  Butyornitrile  Potassium pivalate  Di-tert-butylphenylphosphine   
+    175  Butyornitrile   Potassium acetate                     BrettPhos   
     
          Temperature  Concentration  
-    220        105.0          0.100  
-    430        120.0          0.100  
-    59         105.0          0.153  
+    361         90.0          0.100  
+    215        120.0          0.153  
+    175        105.0          0.100  
 
 
 
@@ -269,15 +269,15 @@ print(recommendation)
     
     
     Recommended experiments with fake measured values: 
-             Solvent                Base                        Ligand  \
-    220         DMAc      Cesium acetate                 (t-Bu)PhCPhos   
-    430     p-Xylene  Potassium pivalate  Di-tert-butylphenylphosphine   
-    59   Butyl Ester   Potassium acetate                 (t-Bu)PhCPhos   
+               Solvent                Base                        Ligand  \
+    361       p-Xylene     Cesium pivalate                     BrettPhos   
+    215  Butyornitrile  Potassium pivalate  Di-tert-butylphenylphosphine   
+    175  Butyornitrile   Potassium acetate                     BrettPhos   
     
          Temperature  Concentration      yield  
-    220        105.0          0.100 -60.514919  
-    430        120.0          0.100  68.012893  
-    59         105.0          0.153 -42.828083  
+    361         90.0          0.100 -56.889064  
+    215        120.0          0.153  -1.221829  
+    175        105.0          0.100 -34.260796  
 
 
 

@@ -285,40 +285,6 @@ enlarged data corpus.
 For details, refer to [transfer learning](../concepts/transfer_learning.md).
 ```
 
-(parameter_metadata)=
-## Metadata
-
-Parameters accept an optional ``metadata`` attribute, either a
-{class}`~baybe.utils.metadata.MeasurableMetadata` object with the
-{attr}`~baybe.utils.metadata.MeasurableMetadata.description`,
-{attr}`~baybe.utils.metadata.MeasurableMetadata.unit` and
-{attr}`~baybe.utils.metadata.MeasurableMetadata.misc` fields, or a dictionary whose
-``description`` and ``unit`` keys populate the dedicated fields and whose remaining
-keys are collected in ``misc``:
-
-```python
-from baybe.parameters import NumericalContinuousParameter
-
-temperature = NumericalContinuousParameter(
-    name="Temperature",
-    bounds=(20, 120),
-    metadata={
-        "description": "Reaction temperature",
-        "unit": "°C",
-        "measured_at": "Reactor outlet",
-    },
-)
-
-print(temperature.metadata)
-```
-
-~~~
-MeasurableMetadata(description='Reaction temperature', misc={'measured_at': 'Reactor outlet'}, unit='°C')
-~~~
-
-Metadata is also passed to the language model when using the
-{ref}`LLM recommender <llm_recommender>`.
-
 (parameter_kernel_overrides)=
 ## Parameter-Specific Kernel Overrides
 
@@ -387,3 +353,10 @@ not support kernel overrides; use
 {attr}`~baybe.parameters.categorical.TaskParameter.override_transfer_learning_mode`
 instead. Kernel overrides of other parameters can be combined with a transfer learning
 override of the task parameter, in which case their kernel factors are multiplied.
+In the {attr}`~baybe.parameters.enum.TransferLearningMode.NAIVE` and
+{attr}`~baybe.parameters.enum.TransferLearningMode.RGPE` modes, the task parameter
+contributes no kernel factor, and custom mean, likelihood and fit criterion factories
+receive the search space without the task parameter. In the
+{attr}`~baybe.parameters.enum.TransferLearningMode.RGPE` mode, each per-task Gaussian
+process gets its own copy of the mean, kernel and likelihood and is fitted with the
+specified fit criterion.
