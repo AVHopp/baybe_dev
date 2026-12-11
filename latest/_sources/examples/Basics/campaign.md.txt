@@ -119,9 +119,9 @@ print(recommendation)
     
     
     Recommended measurements with batch_size = 2: 
-          Solvent               Base         Ligand  Temperature  Concentration
-    383  p-Xylene  Potassium acetate  (t-Bu)PhCPhos        105.0          0.153
-    368  p-Xylene    Cesium pivalate      BrettPhos        120.0          0.153
+                     Base  Concentration     Ligand      Solvent  Temperature
+    0   Potassium acetate          0.153  BrettPhos  Butyl Ester        105.0
+    1  Potassium pivalate          0.057  BrettPhos     p-Xylene         90.0
 
 
 Adding target values is done by creating a new column in the `recommendation`
@@ -139,13 +139,13 @@ print(recommendation)
     
     
     Recommended experiments with fake measured values: 
-          Solvent               Base         Ligand  Temperature  Concentration  \
-    383  p-Xylene  Potassium acetate  (t-Bu)PhCPhos        105.0          0.153   
-    368  p-Xylene    Cesium pivalate      BrettPhos        120.0          0.153   
+                     Base  Concentration     Ligand      Solvent  Temperature  \
+    0   Potassium acetate          0.153  BrettPhos  Butyl Ester        105.0   
+    1  Potassium pivalate          0.057  BrettPhos     p-Xylene         90.0   
     
-             yield  
-    383 -15.128357  
-    368 -14.290213  
+           yield  
+    0 -66.940206  
+    1 -11.632380  
 
 
 
