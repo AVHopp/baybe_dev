@@ -152,7 +152,7 @@ print(recommender)
                 CompositeSurrogate(surrogates=_ReplicationMapping(template=GaussianProce
 ssSurrogate(_searchspace=None, _objective=None, _measurements=None,
 _measurements_hash=None, _input_scaler=None, _output_scaler=None, kernel_factory=None,
-mean_factory=None, likelihood_factory=None, fit_criterion_factory=None, symmetries=(),
+mean_factory=None, likelihood_factory=None, fit_criterion_factory=None, _symmetries=(),
 _model=None), _data={}), _modeled_quantity_names=None)
              Acquisition function: qLogExpectedImprovement()
              Compatibility: SearchSpaceType.HYBRID
@@ -248,15 +248,10 @@ print(recommendation)
     
     
     Recommended experiments: 
-               Solvent                Base                        Ligand  \
-    124  Butyornitrile      Cesium acetate                     BrettPhos   
-    407       p-Xylene  Potassium pivalate                 (t-Bu)PhCPhos   
-    76     Butyl Ester   Potassium acetate  Di-tert-butylphenylphosphine   
-    
-         Temperature  Concentration  
-    124        120.0          0.100  
-    407         90.0          0.153  
-    76         105.0          0.100  
+                    Base  Concentration         Ligand        Solvent  Temperature
+    0  Potassium acetate          0.100  (t-Bu)PhCPhos       p-Xylene        120.0
+    1     Cesium acetate          0.100      BrettPhos           DMAc        120.0
+    2     Cesium acetate          0.153      BrettPhos  Butyornitrile        120.0
 
 
 
@@ -269,15 +264,15 @@ print(recommendation)
     
     
     Recommended experiments with fake measured values: 
-               Solvent                Base                        Ligand  \
-    124  Butyornitrile      Cesium acetate                     BrettPhos   
-    407       p-Xylene  Potassium pivalate                 (t-Bu)PhCPhos   
-    76     Butyl Ester   Potassium acetate  Di-tert-butylphenylphosphine   
+                    Base  Concentration         Ligand        Solvent  \
+    0  Potassium acetate          0.100  (t-Bu)PhCPhos       p-Xylene   
+    1     Cesium acetate          0.100      BrettPhos           DMAc   
+    2     Cesium acetate          0.153      BrettPhos  Butyornitrile   
     
-         Temperature  Concentration      yield  
-    124        120.0          0.100  30.498374  
-    407         90.0          0.153  71.725879  
-    76         105.0          0.100 -22.329315  
+       Temperature      yield  
+    0        120.0 -35.377829  
+    1        120.0 -59.226151  
+    2        120.0 -63.597012  
 
 
 

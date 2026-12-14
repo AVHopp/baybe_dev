@@ -65,7 +65,7 @@ Its purpose is to show the workflow for using pre-trained surrogates in BayBE.
 
 ```python
 searchspace = SearchSpace.from_product(parameters=parameters, constraints=None)
-train_x = to_tensor(searchspace.discrete.comp_rep)
+train_x = to_tensor(searchspace.transform(searchspace.discrete.get_candidates()))
 train_y = torch.rand(train_x.size(dim=0))  # train with a random y vector
 ```
 
@@ -151,8 +151,8 @@ print(recommendation)
 ```
 
     Recommendation from campaign:
-        Pressure[bar]  Temperature[degree_C]
-    29           10.0                  200.0
+       Pressure[bar]  Temperature[degree_C]
+    0            1.0             177.777778
 
 
 Add some fake results
@@ -171,6 +171,11 @@ campaign.add_measurements(recommendation)
 recommendation = campaign.recommend(batch_size=1)
 ```
 
+    [0;93m2026-12-14 13:12:16.017720018 [W:onnxruntime:Default, device_discovery.cc:164
+DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:89
+ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+
+
 Print second round of recommendation
 
 
@@ -181,7 +186,7 @@ print(recommendation)
 
     Recommendation from campaign:
        Pressure[bar]  Temperature[degree_C]
-    9            1.0                  200.0
+    0           10.0                  100.0
 
 
 ## Using configuration instead
