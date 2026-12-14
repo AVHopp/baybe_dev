@@ -1,6 +1,0 @@
-baybe.llm.extraction.extract\_payload
-=====================================
-
-.. currentmodule:: baybe.llm.extraction
-
-.. autofunction:: extract_payload

@@ -1,6 +1,0 @@
-baybe.llm.exceptions.LLMResponseError
-=====================================
-
-.. currentmodule:: baybe.llm.exceptions
-
-.. autoexception:: LLMResponseError

@@ -1,6 +1,0 @@
-baybe.llm.exceptions.LLMRecoveryFailedError
-===========================================
-
-.. currentmodule:: baybe.llm.exceptions
-
-.. autoexception:: LLMRecoveryFailedError

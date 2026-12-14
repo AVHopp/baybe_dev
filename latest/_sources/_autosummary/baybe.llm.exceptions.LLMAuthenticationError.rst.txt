@@ -1,6 +1,0 @@
-baybe.llm.exceptions.LLMAuthenticationError
-===========================================
-
-.. currentmodule:: baybe.llm.exceptions
-
-.. autoexception:: LLMAuthenticationError

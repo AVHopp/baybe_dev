@@ -1,6 +1,0 @@
-baybe.llm.exceptions.LLMMalformedResponseError
-==============================================
-
-.. currentmodule:: baybe.llm.exceptions
-
-.. autoexception:: LLMMalformedResponseError

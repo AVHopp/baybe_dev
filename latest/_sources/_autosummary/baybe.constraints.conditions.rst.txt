@@ -12,8 +12,6 @@ baybe.constraints.conditions
       :template: custom-attribute-template.rst                               
    
       ThresholdOperator
-      LogicOperator
-      BinaryOperator
    
    
 

@@ -1,6 +1,0 @@
-baybe.llm.exceptions.LLMDuplicateRecommendationsError
-=====================================================
-
-.. currentmodule:: baybe.llm.exceptions
-
-.. autoexception:: LLMDuplicateRecommendationsError

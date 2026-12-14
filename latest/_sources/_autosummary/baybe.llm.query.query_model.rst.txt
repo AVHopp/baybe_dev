@@ -1,6 +1,0 @@
-baybe.llm.query.query\_model
-============================
-
-.. currentmodule:: baybe.llm.query
-
-.. autofunction:: query_model

@@ -1,6 +1,0 @@
-baybe.llm.exceptions.LLMBatchSizeError
-======================================
-
-.. currentmodule:: baybe.llm.exceptions
-
-.. autoexception:: LLMBatchSizeError

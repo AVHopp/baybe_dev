@@ -1,6 +1,0 @@
-baybe.llm.exceptions.LLMTruncatedResponseError
-==============================================
-
-.. currentmodule:: baybe.llm.exceptions
-
-.. autoexception:: LLMTruncatedResponseError

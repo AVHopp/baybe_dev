@@ -21,6 +21,8 @@ DiscreteBatchConstraint
    
       ~DiscreteBatchConstraint.from_json
    
+      ~DiscreteBatchConstraint.subset_masks
+   
       ~DiscreteBatchConstraint.summary
    
       ~DiscreteBatchConstraint.to_dict

@@ -239,8 +239,8 @@ for acqf in ACQFS:
     qThompsonSampling
     -----------------
     Optimal win rate: 0.8
-    Achieved win rate: 0.6666666666666666
-    Mean squared error (last iteration): 0.18916667064031026
+    Achieved win rate: 0.8333333333333334
+    Mean squared error (last iteration): 0.1558333326710602
     
     
 
@@ -248,8 +248,8 @@ for acqf in ACQFS:
     PosteriorStandardDeviation
     --------------------------
     Optimal win rate: 0.8
-    Achieved win rate: 0.8333333333333334
-    Mean squared error (last iteration): 0.27250001324547735
+    Achieved win rate: 0.5
+    Mean squared error (last iteration): 0.1502777837382428
     
     
 

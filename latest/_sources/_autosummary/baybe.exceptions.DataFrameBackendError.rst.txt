@@ -1,6 +1,0 @@
-baybe.exceptions.DataFrameBackendError
-======================================
-
-.. currentmodule:: baybe.exceptions
-
-.. autoexception:: DataFrameBackendError

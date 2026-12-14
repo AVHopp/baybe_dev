@@ -1,6 +1,0 @@
-baybe.llm.exceptions.LLMBatchConstraintValidationError
-======================================================
-
-.. currentmodule:: baybe.llm.exceptions
-
-.. autoexception:: LLMBatchConstraintValidationError
