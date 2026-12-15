@@ -164,6 +164,8 @@ print(f"{'With Constraint:':<35} {len(searchspace_constrained.discrete.exp_rep)}
 
     Number of Points in the Searchspace
     Without Constraint:                 2601
+
+
     With Constraint:                    1326
 
 
@@ -233,10 +235,6 @@ split = results["Scenario"].str.split(", ", expand=True)
 results["Constrained"] = np.where(split[0] == "Constrained", "Yes", "No")
 results["Augmented"] = np.where(split[1] == "Augmented", "Yes", "No")
 ```
-
-    
-
-    
 
     
 

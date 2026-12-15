@@ -194,6 +194,9 @@ _model=None), _data={}), _modeled_quantity_names=None)
           Switch after: 1
           Remain switched: False
           Has switched: False
+       Meta Data
+          Number of Batches: 0
+          Number of Measurement: 0
 
 
 ## Manual verification of the constraints
