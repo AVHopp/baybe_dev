@@ -152,7 +152,7 @@ print(recommendation)
 
     Recommendation from campaign:
        Pressure[bar]  Temperature[degree_C]
-    0            1.0             111.111111
+    0           10.0             111.111111
 
 
 Add some fake results
@@ -181,7 +181,7 @@ print(recommendation)
 
     Recommendation from campaign:
        Pressure[bar]  Temperature[degree_C]
-    0            1.0                  200.0
+    0            1.0                  100.0
 
 
 ## Using configuration instead

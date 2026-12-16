@@ -1399,8 +1399,8 @@ available row in each group of equivalent configurations, rather than the first 
 attribute of type <code class="docutils literal notranslate"><span class="pre">CandidatesProtocol</span></code> instead of raw <code class="docutils literal notranslate"><span class="pre">parameters</span></code> and <code class="docutils literal notranslate"><span class="pre">exp_rep</span></code>
 attributes, and <code class="docutils literal notranslate"><span class="pre">parameters</span></code> is now a read-only property delegating to it. The
 associated constructor calls and all related legacy attributes have been deprecated.</p></li>
-<li><p>Internal <code class="docutils literal notranslate"><span class="pre">Campaign</span></code> state model simplified: recommended and excluded experiments
-are now stored as dataframes instead of being tracked as metadata flags</p></li>
+<li><p>Internal <code class="docutils literal notranslate"><span class="pre">Campaign</span></code> state model simplified: recommended experiments and excluded
+discrete candidates are now stored as dataframes instead of metadata flags</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">SubspaceContinuous</span></code> now offers a simpler interface for passing constraints,
 no longer requiring users to manually group constraints according to their type</p></li>
 <li><p>Parameter and constraint validation has been streamlined, using <code class="docutils literal notranslate"><span class="pre">validate_parameters</span></code>
@@ -1509,6 +1509,10 @@ intended for internal use</p></li>
 <section id="deprecations">
 <h3>Deprecations<a class="headerlink" href="#deprecations" title="Link to this heading">¶</a></h3>
 <ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Settings.use_polars_for_constraints</span></code> and its corresponding
+<code class="docutils literal notranslate"><span class="pre">BAYBE_USE_POLARS_FOR_CONSTRAINTS</span></code> environment variable. Discrete constraints now use
+the active dataframe backend. Use <code class="docutils literal notranslate"><span class="pre">Settings.default_dataframe_backend</span></code> to choose the
+default backend.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">Campaign.toggle_discrete_candidates</span></code> calls passing filter criteria via the
 <code class="docutils literal notranslate"><span class="pre">constraints</span></code> argument (use positional <code class="docutils literal notranslate"><span class="pre">Filter</span></code> arguments instead)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">DiscreteParameter.comp_df</span></code> property (use <code class="docutils literal notranslate"><span class="pre">transform()</span></code> instead)</p></li>
@@ -1688,7 +1692,8 @@ replaced with the variables
 corresponding <code class="docutils literal notranslate"><span class="pre">use_single_precision_numpy</span></code>/<code class="docutils literal notranslate"><span class="pre">use_single_precision_torch</span></code> attributes of
 the new <code class="docutils literal notranslate"><span class="pre">Settings</span></code> class</p></li>
 <li><p>The environment variable <code class="docutils literal notranslate"><span class="pre">BAYBE_DEACTIVATE_POLARS</span></code> has been replaced with
-<code class="docutils literal notranslate"><span class="pre">BAYBE_USE_POLARS</span></code> linked to the <code class="docutils literal notranslate"><span class="pre">use_polars</span></code> attribute of the new <code class="docutils literal notranslate"><span class="pre">Settings</span></code> class</p></li>
+<code class="docutils literal notranslate"><span class="pre">BAYBE_USE_POLARS_FOR_CONSTRAINTS</span></code> linked to the <code class="docutils literal notranslate"><span class="pre">use_polars_for_constraints</span></code>
+attribute of the new <code class="docutils literal notranslate"><span class="pre">Settings</span></code> class</p></li>
 <li><p>The environment variable <code class="docutils literal notranslate"><span class="pre">BAYBE_PARALLEL_SIMULATION_RUNS</span></code> has been replaced with
 <code class="docutils literal notranslate"><span class="pre">BAYBE_PARALLELIZE_SIMULATION_RUNS</span></code> linked to the <code class="docutils literal notranslate"><span class="pre">parallelize_simulation_runs</span></code>
 attribute of the new <code class="docutils literal notranslate"><span class="pre">Settings</span></code> class</p></li>

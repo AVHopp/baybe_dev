@@ -1539,7 +1539,10 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">comp_rep_bounds</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IntoDataFrame</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;The minimum and maximum values of the computational representation.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The bounds of the computational representation.</span>
+
+<span class="sd">        The first row contains the minima and the second row contains the maxima.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">frames</span> <span class="o">=</span> <span class="p">[</span>
             <span class="n">nw</span><span class="o">.</span><span class="n">from_native</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">discrete</span><span class="o">.</span><span class="n">comp_rep_bounds</span><span class="p">,</span> <span class="n">eager_only</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
             <span class="n">nw</span><span class="o">.</span><span class="n">from_native</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">continuous</span><span class="o">.</span><span class="n">comp_rep_bounds</span><span class="p">,</span> <span class="n">eager_only</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
@@ -1550,7 +1553,10 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">scaling_bounds</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IntoDataFrame</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;The bounds used for scaling the surrogate model input.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The bounds used for scaling the surrogate model input.</span>
+
+<span class="sd">        The first row contains the minima and the second row contains the maxima.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">frames</span> <span class="o">=</span> <span class="p">[</span>
             <span class="n">nw</span><span class="o">.</span><span class="n">from_native</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">discrete</span><span class="o">.</span><span class="n">scaling_bounds</span><span class="p">,</span> <span class="n">eager_only</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
             <span class="n">nw</span><span class="o">.</span><span class="n">from_native</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">continuous</span><span class="o">.</span><span class="n">scaling_bounds</span><span class="p">,</span> <span class="n">eager_only</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>

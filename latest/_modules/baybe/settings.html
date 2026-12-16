@@ -1292,7 +1292,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">baybe._optional.info</span><span class="w"> </span><span class="kn">import</span> <span class="n">FPSAMPLE_INSTALLED</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">baybe.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeprecationError</span><span class="p">,</span> <span class="n">NotAllowedError</span><span class="p">,</span> <span class="n">OptionalImportError</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">baybe.utils.basic</span><span class="w"> </span><span class="kn">import</span> <span class="n">classproperty</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">baybe.utils.basic</span><span class="w"> </span><span class="kn">import</span> <span class="n">UNSPECIFIED</span><span class="p">,</span> <span class="n">UnspecifiedType</span><span class="p">,</span> <span class="n">classproperty</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">baybe.utils.boolean</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoBool</span><span class="p">,</span> <span class="n">strtobool</span><span class="p">,</span> <span class="n">to_bool</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">baybe.utils.random</span><span class="w"> </span><span class="kn">import</span> <span class="n">_RandomState</span>
 
@@ -1422,19 +1422,20 @@
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Create the deprecation message for the polars constraint setting.&quot;&quot;&quot;</span>
     <span class="n">name</span> <span class="o">=</span> <span class="n">fields</span><span class="p">(</span><span class="n">Settings</span><span class="p">)</span><span class="o">.</span><span class="n">_use_polars_for_constraints</span><span class="o">.</span><span class="n">alias</span>
     <span class="n">backend</span> <span class="o">=</span> <span class="n">fields</span><span class="p">(</span><span class="n">Settings</span><span class="p">)</span><span class="o">.</span><span class="n">_default_dataframe_backend</span><span class="o">.</span><span class="n">alias</span>
+    <span class="k">assert</span> <span class="n">name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
     <span class="k">return</span> <span class="p">(</span>
-        <span class="sa">f</span><span class="s2">&quot;The setting &#39;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39; is no longer supported. Discrete constraints are now &quot;</span>
-        <span class="sa">f</span><span class="s2">&quot;always evaluated on the active dataframe backend. Use &#39;</span><span class="si">{</span><span class="n">backend</span><span class="si">}</span><span class="s2">&#39; to choose &quot;</span>
-        <span class="sa">f</span><span class="s2">&quot;the backend.&quot;</span>
+        <span class="sa">f</span><span class="s2">&quot;The setting &#39;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39; is deprecated and has no effect. Discrete constraints &quot;</span>
+        <span class="sa">f</span><span class="s2">&quot;are now always evaluated on the active dataframe backend. Use &#39;</span><span class="si">{</span><span class="n">backend</span><span class="si">}</span><span class="s2">&#39; &quot;</span>
+        <span class="sa">f</span><span class="s2">&quot;to choose the backend.&quot;</span>
     <span class="p">)</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_convert_use_polars_for_constraints</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">/</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AutoBool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert the removed polars constraint setting, rejecting explicit use.&quot;&quot;&quot;</span>
-    <span class="n">converted</span> <span class="o">=</span> <span class="n">AutoBool</span><span class="o">.</span><span class="n">from_unstructured</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">converted</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">AutoBool</span><span class="o">.</span><span class="n">AUTO</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="n">DeprecationError</span><span class="p">(</span><span class="n">_use_polars_for_constraints_deprecation_msg</span><span class="p">())</span>
-    <span class="k">return</span> <span class="n">converted</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_convert_use_polars_for_constraints</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">/</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">UnspecifiedType</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert the deprecated polars constraint setting, warning on explicit use.&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">UNSPECIFIED</span><span class="p">:</span>
+        <span class="n">AutoBool</span><span class="o">.</span><span class="n">from_unstructured</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="n">_use_polars_for_constraints_deprecation_msg</span><span class="p">(),</span> <span class="ne">DeprecationWarning</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">UNSPECIFIED</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_on_set_random_seed</span><span class="p">(</span><span class="n">instance</span><span class="p">:</span> <span class="n">Settings</span><span class="p">,</span> <span class="n">__</span><span class="p">:</span> <span class="n">Attribute</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">_TSeed</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_TSeed</span><span class="p">:</span>
@@ -1545,12 +1546,12 @@
     <span class="p">)</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Controls if `fpsample &lt;https://github.com/leonardodalinky/fpsample&gt;`_ acceleration is to be used, if available.&quot;&quot;&quot;</span>  <span class="c1"># noqa: E501</span>
 
-    <span class="n">_use_polars_for_constraints</span><span class="p">:</span> <span class="n">AutoBool</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span>
+    <span class="n">_use_polars_for_constraints</span><span class="p">:</span> <span class="n">UnspecifiedType</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span>
         <span class="n">alias</span><span class="o">=</span><span class="s2">&quot;use_polars_for_constraints&quot;</span><span class="p">,</span>
-        <span class="n">default</span><span class="o">=</span><span class="n">AutoBool</span><span class="o">.</span><span class="n">AUTO</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="n">UNSPECIFIED</span><span class="p">,</span>
         <span class="n">converter</span><span class="o">=</span><span class="n">_convert_use_polars_for_constraints</span><span class="p">,</span>
     <span class="p">)</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Removed! Discrete constraints are evaluated on the active backend.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Deprecated! Discrete constraints are evaluated on the active backend.&quot;&quot;&quot;</span>
 
     <span class="n">use_single_precision_dataframes</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span>
         <span class="n">default</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">validator</span><span class="o">=</span><span class="n">instance_of</span><span class="p">(</span><span class="nb">bool</span><span class="p">)</span>
@@ -1566,10 +1567,21 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">__attrs_pre_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="c1"># &gt;&gt;&gt;&gt;&gt; Deprecation</span>
         <span class="n">flds</span> <span class="o">=</span> <span class="n">fields</span><span class="p">(</span><span class="n">Settings</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">value</span> <span class="o">:=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;BAYBE_DEACTIVATE_POLARS&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">to_bool</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+            <span class="n">backend</span> <span class="o">=</span> <span class="n">flds</span><span class="o">.</span><span class="n">_default_dataframe_backend</span><span class="o">.</span><span class="n">alias</span>
+            <span class="k">assert</span> <span class="n">backend</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
+                <span class="s2">&quot;The environment variable &#39;BAYBE_DEACTIVATE_POLARS&#39; is deprecated &quot;</span>
+                <span class="s2">&quot;and ignored. Discrete constraints are now evaluated on the active &quot;</span>
+                <span class="s2">&quot;dataframe backend. Use &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;&#39;BAYBE_</span><span class="si">{</span><span class="n">backend</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="si">}</span><span class="s2">&#39; to choose &quot;</span>
+                <span class="s2">&quot;the default backend.&quot;</span><span class="p">,</span>
+                <span class="ne">DeprecationWarning</span><span class="p">,</span>
+            <span class="p">)</span>
         <span class="n">pairs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Attribute</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[</span>
             <span class="p">(</span><span class="s2">&quot;BAYBE_NUMPY_USE_SINGLE_PRECISION&quot;</span><span class="p">,</span> <span class="n">flds</span><span class="o">.</span><span class="n">use_single_precision_numpy</span><span class="p">),</span>
             <span class="p">(</span><span class="s2">&quot;BAYBE_TORCH_USE_SINGLE_PRECISION&quot;</span><span class="p">,</span> <span class="n">flds</span><span class="o">.</span><span class="n">use_single_precision_torch</span><span class="p">),</span>
-            <span class="p">(</span><span class="s2">&quot;BAYBE_DEACTIVATE_POLARS&quot;</span><span class="p">,</span> <span class="n">flds</span><span class="o">.</span><span class="n">_use_polars_for_constraints</span><span class="p">),</span>
             <span class="p">(</span><span class="s2">&quot;BAYBE_PARALLEL_SIMULATION_RUNS&quot;</span><span class="p">,</span> <span class="n">flds</span><span class="o">.</span><span class="n">parallelize_simulation_runs</span><span class="p">),</span>
             <span class="p">(</span><span class="s2">&quot;BAYBE_CACHE_DIR&quot;</span><span class="p">,</span> <span class="n">flds</span><span class="o">.</span><span class="n">cache_directory</span><span class="p">),</span>
         <span class="p">]</span>
@@ -1585,9 +1597,7 @@
                     <span class="sa">f</span><span class="s2">&quot;For now, we&#39;ve automatically handled the translation for you.&quot;</span><span class="p">,</span>
                     <span class="ne">DeprecationWarning</span><span class="p">,</span>
                 <span class="p">)</span>
-                <span class="k">if</span> <span class="n">env_var</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;POLARS&quot;</span><span class="p">):</span>
-                    <span class="n">value</span> <span class="o">=</span> <span class="s2">&quot;false&quot;</span> <span class="k">if</span> <span class="n">to_bool</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">else</span> <span class="s2">&quot;true&quot;</span>
-                <span class="k">elif</span> <span class="n">env_var</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;SIMULATION_RUNS&quot;</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">env_var</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;SIMULATION_RUNS&quot;</span><span class="p">):</span>
                     <span class="n">value</span> <span class="o">=</span> <span class="s2">&quot;true&quot;</span> <span class="k">if</span> <span class="n">to_bool</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">else</span> <span class="s2">&quot;false&quot;</span>
                 <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;BAYBE_</span><span class="si">{</span><span class="n">name</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
         <span class="c1"># &lt;&lt;&lt;&lt;&lt; Deprecation</span>
@@ -1636,7 +1646,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">default_dataframe_backend</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">EagerAllowed</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;The dataframe backend used for constructing dataframes from scratch.&quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_default_dataframe_backend</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_default_dataframe_backend</span> <span class="o">=</span> <span class="n">_get_default_dataframe_backend</span><span class="p">()</span>
+            <span class="k">return</span> <span class="n">cast</span><span class="p">(</span><span class="n">EagerAllowed</span><span class="p">,</span> <span class="n">_get_default_dataframe_backend</span><span class="p">())</span>
         <span class="k">return</span> <span class="n">cast</span><span class="p">(</span><span class="n">EagerAllowed</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_default_dataframe_backend</span><span class="p">)</span>
 
     <span class="nd">@default_dataframe_backend</span><span class="o">.</span><span class="n">setter</span>
@@ -1645,7 +1655,7 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">use_polars_for_constraints</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NoReturn</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Removed! Discrete constraints are evaluated on the active backend.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Raise an error because this setting no longer controls the backend.&quot;&quot;&quot;</span>
         <span class="k">raise</span> <span class="n">DeprecationError</span><span class="p">(</span><span class="n">_use_polars_for_constraints_deprecation_msg</span><span class="p">())</span>
 
     <span class="nd">@use_polars_for_constraints</span><span class="o">.</span><span class="n">setter</span>

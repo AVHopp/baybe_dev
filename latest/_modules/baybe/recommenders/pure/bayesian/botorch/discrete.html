@@ -1384,7 +1384,7 @@
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">botorch.optim</span><span class="w"> </span><span class="kn">import</span> <span class="n">optimize_acqf_discrete</span>
 
-    <span class="n">candidates</span> <span class="o">=</span> <span class="n">subspace_discrete</span><span class="o">.</span><span class="n">_get_candidates</span><span class="p">()</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
+    <span class="n">candidates</span> <span class="o">=</span> <span class="n">subspace_discrete</span><span class="o">.</span><span class="n">_get_candidates_nw</span><span class="p">()</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
     <span class="n">candidates_comp</span> <span class="o">=</span> <span class="n">subspace_discrete</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">candidates</span><span class="p">)</span>
     <span class="n">choices</span> <span class="o">=</span> <span class="n">to_tensor</span><span class="p">(</span><span class="n">candidates_comp</span><span class="p">)</span>
 

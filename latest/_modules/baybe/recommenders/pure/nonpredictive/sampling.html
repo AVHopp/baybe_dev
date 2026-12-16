@@ -1338,9 +1338,9 @@
                     <span class="s2">&quot;No feasible subset found for the given subset-generating &quot;</span>
                     <span class="s2">&quot;constraints.&quot;</span>
                 <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">ex</span>
-            <span class="n">candidates_exp</span> <span class="o">=</span> <span class="n">subset</span><span class="o">.</span><span class="n">_get_candidates</span><span class="p">()</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
+            <span class="n">candidates_exp</span> <span class="o">=</span> <span class="n">subset</span><span class="o">.</span><span class="n">_get_candidates_nw</span><span class="p">()</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">candidates_exp</span> <span class="o">=</span> <span class="n">searchspace</span><span class="o">.</span><span class="n">discrete</span><span class="o">.</span><span class="n">_get_candidates</span><span class="p">()</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
+            <span class="n">candidates_exp</span> <span class="o">=</span> <span class="n">searchspace</span><span class="o">.</span><span class="n">discrete</span><span class="o">.</span><span class="n">_get_candidates_nw</span><span class="p">()</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
 
         <span class="n">disc_random</span> <span class="o">=</span> <span class="n">nw</span><span class="o">.</span><span class="n">maybe_reset_index</span><span class="p">(</span>
             <span class="n">_df_with_backend</span><span class="p">(</span>
@@ -1436,7 +1436,7 @@
         <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">StandardScaler</span>
 
         <span class="c1"># TODO [Scaling]: scaling should be handled by search space object</span>
-        <span class="n">candidates</span> <span class="o">=</span> <span class="n">subspace_discrete</span><span class="o">.</span><span class="n">_get_candidates</span><span class="p">()</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
+        <span class="n">candidates</span> <span class="o">=</span> <span class="n">subspace_discrete</span><span class="o">.</span><span class="n">_get_candidates_nw</span><span class="p">()</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
         <span class="n">candidates_comp</span> <span class="o">=</span> <span class="n">subspace_discrete</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">candidates</span><span class="p">)</span>
         <span class="n">scaler</span> <span class="o">=</span> <span class="n">StandardScaler</span><span class="p">()</span>
         <span class="n">scaler</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">candidates_comp</span><span class="p">)</span>

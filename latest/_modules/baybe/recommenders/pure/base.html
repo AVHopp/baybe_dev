@@ -1580,7 +1580,7 @@
         <span class="c1"># TODO [15917]: This check is not perfectly correct.</span>
         <span class="n">min_n_candidates</span> <span class="o">=</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">is_hybrid_space</span> <span class="k">else</span> <span class="n">batch_size</span>
         <span class="k">if</span> <span class="p">(</span>
-            <span class="n">searchspace</span><span class="o">.</span><span class="n">discrete</span><span class="o">.</span><span class="n">_get_candidates</span><span class="p">()</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">nw</span><span class="o">.</span><span class="n">len</span><span class="p">())</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+            <span class="n">searchspace</span><span class="o">.</span><span class="n">discrete</span><span class="o">.</span><span class="n">_get_candidates_nw</span><span class="p">()</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">nw</span><span class="o">.</span><span class="n">len</span><span class="p">())</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
             <span class="o">&lt;</span> <span class="n">min_n_candidates</span>
         <span class="p">):</span>
             <span class="k">raise</span> <span class="n">NotEnoughPointsLeftError</span><span class="p">(</span>

@@ -1444,8 +1444,10 @@
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Allow recommending pending experiments.&quot;&quot;&quot;</span>
 
     <span class="c1"># Private</span>
-    <span class="n">_excluded_experiments</span><span class="p">:</span> <span class="n">nw</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">eq</span><span class="o">=</span><span class="n">cmp_using</span><span class="p">(</span><span class="n">_df_equals</span><span class="p">),</span> <span class="n">init</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The parameter configurations that have been excluded from recommendations.&quot;&quot;&quot;</span>
+    <span class="n">_excluded_discrete_candidates</span><span class="p">:</span> <span class="n">nw</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span>
+        <span class="n">eq</span><span class="o">=</span><span class="n">cmp_using</span><span class="p">(</span><span class="n">_df_equals</span><span class="p">),</span> <span class="n">init</span><span class="o">=</span><span class="kc">False</span>
+    <span class="p">)</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The discrete candidates that have been excluded from recommendations.&quot;&quot;&quot;</span>
 
     <span class="n">_measurements</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">nw</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span>
         <span class="n">factory</span><span class="o">=</span><span class="nb">list</span><span class="p">,</span>
@@ -1462,10 +1464,10 @@
     <span class="p">)</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;The cached recommendations.&quot;&quot;&quot;</span>
 
-    <span class="nd">@_excluded_experiments</span><span class="o">.</span><span class="n">default</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">_default_excluded_experiments</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">nw</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create an empty excluded experiments DataFrame with correct schema.&quot;&quot;&quot;</span>
-        <span class="n">cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">searchspace</span><span class="o">.</span><span class="n">parameters</span><span class="p">]</span>
+    <span class="nd">@_excluded_discrete_candidates</span><span class="o">.</span><span class="n">default</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_default_excluded_discrete_candidates</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">nw</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create an empty excluded candidates DataFrame with correct schema.&quot;&quot;&quot;</span>
+        <span class="n">cols</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">searchspace</span><span class="o">.</span><span class="n">discrete</span><span class="o">.</span><span class="n">parameter_names</span>
         <span class="k">return</span> <span class="n">nw</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span>
             <span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="p">[]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cols</span><span class="p">},</span>
             <span class="n">backend</span><span class="o">=</span><span class="n">active_settings</span><span class="o">.</span><span class="n">default_dataframe_backend</span><span class="p">,</span>
@@ -1689,26 +1691,19 @@
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Replace an entire batch of previously added measurements.</span>
 
 <span class="sd">        Replaces the batch at the given index with the provided measurement data. The</span>
-<span class="sd">        dry-run option allows inspection of the batch before replacement and helps</span>
-<span class="sd">        identify the correct index.</span>
+<span class="sd">        dry-run option validates the replacement and returns the existing batch without</span>
+<span class="sd">        modifying the campaign, allowing inspection of the batch at the selected index.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            df: The updated batch of measurements.</span>
 <span class="sd">            batch_index: The index of the batch to update.</span>
 <span class="sd">            numerical_measurements_must_be_within_tolerance: Flag indicating if</span>
 <span class="sd">                numerical parameters need to be within their tolerances.</span>
-<span class="sd">            dry_run: If ``True``, the current batch is returned without performing</span>
-<span class="sd">                the update. Useful for inspecting the batch before actually</span>
-<span class="sd">                replacing it.</span>
+<span class="sd">            dry_run: If ``True``, validate the replacement without performing it.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The batch previously stored at the index.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="n">dry_run</span><span class="p">:</span>
-            <span class="c1"># Clone to prevent aliasing: the returned frame would otherwise share</span>
-            <span class="c1"># storage with the stored batch</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_measurements</span><span class="p">[</span><span class="n">batch_index</span><span class="p">]</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span><span class="o">.</span><span class="n">to_native</span><span class="p">()</span>
-
         <span class="c1"># Preprocess incoming data</span>
         <span class="n">data_nw</span> <span class="o">=</span> <span class="n">nw</span><span class="o">.</span><span class="n">from_native</span><span class="p">(</span>
             <span class="n">preprocess_dataframe</span><span class="p">(</span>
@@ -1723,12 +1718,14 @@
         <span class="c1"># Drop potential non-default pandas index</span>
         <span class="n">data_nw</span> <span class="o">=</span> <span class="n">nw</span><span class="o">.</span><span class="n">maybe_reset_index</span><span class="p">(</span><span class="n">data_nw</span><span class="p">)</span>
 
-        <span class="c1"># With changed measurements, the recommendations must be recomputed</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">clear_cache</span><span class="p">()</span>
-
         <span class="c1"># Replace the batch, returning the old one</span>
         <span class="n">old_batch</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_measurements</span><span class="p">[</span><span class="n">batch_index</span><span class="p">]</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_measurements</span><span class="p">[</span><span class="n">batch_index</span><span class="p">]</span> <span class="o">=</span> <span class="n">data_nw</span>
+        <span class="k">if</span> <span class="n">dry_run</span><span class="p">:</span>
+            <span class="c1"># Clone to prevent aliasing with the stored batch</span>
+            <span class="n">old_batch</span> <span class="o">=</span> <span class="n">old_batch</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">clear_cache</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_measurements</span><span class="p">[</span><span class="n">batch_index</span><span class="p">]</span> <span class="o">=</span> <span class="n">data_nw</span>
         <span class="k">return</span> <span class="n">old_batch</span><span class="o">.</span><span class="n">to_native</span><span class="p">()</span></div>
 
 
@@ -1806,9 +1803,11 @@
 
         <span class="n">discrete</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">searchspace</span><span class="o">.</span><span class="n">discrete</span>
         <span class="k">if</span> <span class="n">filters</span><span class="p">:</span>
-            <span class="n">candidates</span> <span class="o">=</span> <span class="n">discrete</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="o">*</span><span class="n">filters</span><span class="p">,</span> <span class="n">exclude</span><span class="o">=</span><span class="n">complement</span><span class="p">)</span><span class="o">.</span><span class="n">_get_candidates</span><span class="p">()</span>
+            <span class="n">candidates</span> <span class="o">=</span> <span class="n">discrete</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+                <span class="o">*</span><span class="n">filters</span><span class="p">,</span> <span class="n">exclude</span><span class="o">=</span><span class="n">complement</span>
+            <span class="p">)</span><span class="o">.</span><span class="n">_get_candidates_nw</span><span class="p">()</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">candidates</span> <span class="o">=</span> <span class="n">discrete</span><span class="o">.</span><span class="n">_get_candidates</span><span class="p">()</span>
+            <span class="n">candidates</span> <span class="o">=</span> <span class="n">discrete</span><span class="o">.</span><span class="n">_get_candidates_nw</span><span class="p">()</span>
             <span class="k">if</span> <span class="n">complement</span><span class="p">:</span>
                 <span class="n">candidates</span> <span class="o">=</span> <span class="n">candidates</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
         <span class="n">points_nw</span> <span class="o">=</span> <span class="n">nw</span><span class="o">.</span><span class="n">maybe_reset_index</span><span class="p">(</span><span class="n">candidates</span><span class="o">.</span><span class="n">collect</span><span class="p">())</span>
@@ -1819,18 +1818,18 @@
                 <span class="c1"># Clone to prevent aliasing: the returned native frame would otherwise</span>
                 <span class="c1"># share storage with the exclusion record</span>
                 <span class="n">to_store</span> <span class="o">=</span> <span class="n">points_nw</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span>
-                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_excluded_experiments</span><span class="o">.</span><span class="n">is_empty</span><span class="p">():</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">_excluded_experiments</span> <span class="o">=</span> <span class="n">to_store</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_excluded_discrete_candidates</span><span class="o">.</span><span class="n">is_empty</span><span class="p">():</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_excluded_discrete_candidates</span> <span class="o">=</span> <span class="n">to_store</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="n">concatenated</span> <span class="o">=</span> <span class="n">nw</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span>
-                        <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_excluded_experiments</span><span class="p">,</span> <span class="n">to_store</span><span class="p">],</span> <span class="n">how</span><span class="o">=</span><span class="s2">&quot;vertical&quot;</span>
+                        <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_excluded_discrete_candidates</span><span class="p">,</span> <span class="n">to_store</span><span class="p">],</span> <span class="n">how</span><span class="o">=</span><span class="s2">&quot;vertical&quot;</span>
                     <span class="p">)</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">_excluded_experiments</span> <span class="o">=</span> <span class="n">nw</span><span class="o">.</span><span class="n">maybe_reset_index</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_excluded_discrete_candidates</span> <span class="o">=</span> <span class="n">nw</span><span class="o">.</span><span class="n">maybe_reset_index</span><span class="p">(</span>
                         <span class="n">concatenated</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
                     <span class="p">)</span>
-            <span class="k">elif</span> <span class="ow">not</span> <span class="n">exclude</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_excluded_experiments</span><span class="o">.</span><span class="n">is_empty</span><span class="p">():</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">_excluded_experiments</span> <span class="o">=</span> <span class="n">nw</span><span class="o">.</span><span class="n">maybe_reset_index</span><span class="p">(</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">_excluded_experiments</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+            <span class="k">elif</span> <span class="ow">not</span> <span class="n">exclude</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_excluded_discrete_candidates</span><span class="o">.</span><span class="n">is_empty</span><span class="p">():</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_excluded_discrete_candidates</span> <span class="o">=</span> <span class="n">nw</span><span class="o">.</span><span class="n">maybe_reset_index</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_excluded_discrete_candidates</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
                         <span class="n">points_nw</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="n">points_nw</span><span class="o">.</span><span class="n">columns</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">&quot;anti&quot;</span>
                     <span class="p">)</span>
                 <span class="p">)</span>
@@ -2002,8 +2001,10 @@
             <span class="n">discrete</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">searchspace</span><span class="o">.</span><span class="n">discrete</span>
 
             <span class="c1"># Drop excluded experiments</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_excluded_experiments</span><span class="o">.</span><span class="n">is_empty</span><span class="p">():</span>
-                <span class="n">discrete</span> <span class="o">=</span> <span class="n">discrete</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_excluded_experiments</span><span class="p">,</span> <span class="n">exclude</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_excluded_discrete_candidates</span><span class="o">.</span><span class="n">is_empty</span><span class="p">():</span>
+                <span class="n">discrete</span> <span class="o">=</span> <span class="n">discrete</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_excluded_discrete_candidates</span><span class="p">,</span> <span class="n">exclude</span><span class="o">=</span><span class="kc">True</span>
+                <span class="p">)</span>
 
             <span class="c1"># Drop already recommended experiments</span>
             <span class="k">if</span> <span class="p">(</span>
@@ -2541,7 +2542,7 @@
 <span class="sd">    - Single ``pd.DataFrame`` ``measurements`` (pickle/base64) converted to</span>
 <span class="sd">      ``list[nw.DataFrame]`` (parquet/base64)</span>
 <span class="sd">    - ``searchspace_metadata`` with ``_RECOMMENDED`` / ``_EXCLUDED`` columns</span>
-<span class="sd">      migrated to ``recommended_experiments`` / ``excluded_experiments``</span>
+<span class="sd">      migrated to ``recommended_experiments`` / ``excluded_discrete_candidates``</span>
 <span class="sd">    - ``cached_recommendation`` (any format) discarded</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">dict_</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;n_fits_done&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
@@ -2569,7 +2570,8 @@
             <span class="n">_RECOMMENDED</span> <span class="ow">in</span> <span class="n">metadata</span><span class="o">.</span><span class="n">columns</span> <span class="ow">and</span> <span class="s2">&quot;recommended_experiments&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">dict_</span>
         <span class="p">)</span>
         <span class="n">migrate_excluded</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="n">_EXCLUDED</span> <span class="ow">in</span> <span class="n">metadata</span><span class="o">.</span><span class="n">columns</span> <span class="ow">and</span> <span class="s2">&quot;excluded_experiments&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">dict_</span>
+            <span class="n">_EXCLUDED</span> <span class="ow">in</span> <span class="n">metadata</span><span class="o">.</span><span class="n">columns</span>
+            <span class="ow">and</span> <span class="s2">&quot;excluded_discrete_candidates&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">dict_</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">migrate_recommended</span> <span class="ow">or</span> <span class="n">migrate_excluded</span><span class="p">:</span>
             <span class="c1"># Resolve the metadata labels against the serialized legacy exp_rep before</span>
@@ -2585,7 +2587,7 @@
                 <span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">migrate_excluded</span><span class="p">:</span>
                 <span class="n">excluded_idxs</span> <span class="o">=</span> <span class="n">metadata</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">metadata</span><span class="p">[</span><span class="n">_EXCLUDED</span><span class="p">]]</span>
-                <span class="n">dict_</span><span class="p">[</span><span class="s2">&quot;_legacy_excluded_experiments&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">legacy_exp_rep</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
+                <span class="n">dict_</span><span class="p">[</span><span class="s2">&quot;_legacy_excluded_discrete_candidates&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">legacy_exp_rep</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
                     <span class="n">excluded_idxs</span>
                 <span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
@@ -2637,20 +2639,28 @@
     <span class="n">legacy_recommended_experiments</span> <span class="o">=</span> <span class="n">prepared</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span>
         <span class="s2">&quot;_legacy_recommended_experiments&quot;</span><span class="p">,</span> <span class="kc">None</span>
     <span class="p">)</span>
-    <span class="n">legacy_excluded_experiments</span> <span class="o">=</span> <span class="n">prepared</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;_legacy_excluded_experiments&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">legacy_excluded_candidates</span> <span class="o">=</span> <span class="n">prepared</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span>
+        <span class="s2">&quot;_legacy_excluded_discrete_candidates&quot;</span><span class="p">,</span> <span class="kc">None</span>
+    <span class="p">)</span>
     <span class="n">campaign</span> <span class="o">=</span> <span class="n">structure_hook</span><span class="p">(</span><span class="n">prepared</span><span class="p">,</span> <span class="n">cl</span><span class="p">)</span>
 
     <span class="c1"># &gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt; Deprecation</span>
     <span class="c1"># Post-structure reconstruction from configurations selected in legacy exp_rep</span>
     <span class="k">if</span> <span class="n">legacy_recommended_experiments</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">campaign</span><span class="o">.</span><span class="n">_recommended_experiments</span> <span class="o">=</span> <span class="n">nw</span><span class="o">.</span><span class="n">from_native</span><span class="p">(</span>
-            <span class="n">legacy_recommended_experiments</span><span class="p">,</span> <span class="n">eager_only</span><span class="o">=</span><span class="kc">True</span>
+        <span class="c1"># Legacy metadata only tracks discrete values, so add unknown continuous</span>
+        <span class="c1"># values and align the columns with the full recommendation schema</span>
+        <span class="n">campaign</span><span class="o">.</span><span class="n">_recommended_experiments</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">nw</span><span class="o">.</span><span class="n">from_native</span><span class="p">(</span><span class="n">legacy_recommended_experiments</span><span class="p">,</span> <span class="n">eager_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">with_columns</span><span class="p">(</span>
+                <span class="n">nw</span><span class="o">.</span><span class="n">lit</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="n">nw</span><span class="o">.</span><span class="n">Float64</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">campaign</span><span class="o">.</span><span class="n">searchspace</span><span class="o">.</span><span class="n">continuous</span><span class="o">.</span><span class="n">parameters</span>
+            <span class="p">)</span>
+            <span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">campaign</span><span class="o">.</span><span class="n">searchspace</span><span class="o">.</span><span class="n">parameter_names</span><span class="p">)</span>
         <span class="p">)</span>
-    <span class="k">if</span> <span class="n">legacy_excluded_experiments</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">campaign</span><span class="o">.</span><span class="n">_excluded_experiments</span> <span class="o">=</span> <span class="n">nw</span><span class="o">.</span><span class="n">from_native</span><span class="p">(</span>
-            <span class="n">legacy_excluded_experiments</span><span class="p">,</span> <span class="n">eager_only</span><span class="o">=</span><span class="kc">True</span>
+    <span class="k">if</span> <span class="n">legacy_excluded_candidates</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">campaign</span><span class="o">.</span><span class="n">_excluded_discrete_candidates</span> <span class="o">=</span> <span class="n">nw</span><span class="o">.</span><span class="n">from_native</span><span class="p">(</span>
+            <span class="n">legacy_excluded_candidates</span><span class="p">,</span> <span class="n">eager_only</span><span class="o">=</span><span class="kc">True</span>
         <span class="p">)</span>
-
     <span class="c1"># &lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt; Deprecation</span>
 
     <span class="k">return</span> <span class="n">campaign</span>
